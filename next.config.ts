@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withZharp } from "@zharp/nextjs";
 
 const nextConfig: NextConfig = {
   // Keep @zharp/node external so OpenTelemetry auto-instrumentation loads cleanly on Node.js runtime.
@@ -13,4 +14,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withZharp(nextConfig, {
+  release: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7),
+});

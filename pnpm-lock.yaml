@@ -39,6 +39,9 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.3.0(@types/react@19.3.3)
+      '@zharp/nextjs':
+        specifier: ^0.2.0
+        version: 0.2.0
       tailwindcss:
         specifier: ^4.1.9
         version: 4.3.5
@@ -939,9 +942,27 @@ packages:
       react:
         optional: true
 
+  '@zharp/cli@0.2.0':
+    resolution: {integrity: sha512-rsUDUmWTZ3mXZdELILNbgIU/UZeS3MIKBZC8S8wZPbHP2zvcBKUZSzH5AGdbo35+iyS/stNWa7QqJwz+rcFiYg==}
+    engines: {node: '>=18.18.0'}
+    hasBin: true
+
+  '@zharp/cli@0.2.1':
+    resolution: {integrity: sha512-Al+NVZ8lP+XaUb7gOX8pZ7B4KDOyBQarz1H2clyArF+MDOZ4joxORUTOPXJw6936jNAH/L9ABNUDVAVIUDMhZQ==}
+    engines: {node: '>=18.18.0'}
+    hasBin: true
+
+  '@zharp/nextjs@0.2.0':
+    resolution: {integrity: sha512-rBnmnpTfTqoscLRrueqjVaWQ7aUtsrWd1FAF9DMJV9LSHNiTlXXaEXTWNG/yVwqi2cYzQX0aYNZPxwNPBnIbTQ==}
+    engines: {node: '>=18.18.0'}
+
   '@zharp/node@0.5.1':
     resolution: {integrity: sha512-5DRvS2LQ59xIiIkQnIMuigiebF5nAVoRPhQ6mknQR33Ei98r7leGf/FcUZ9fQPFh3Bt6gTSplmXzB+c3VOGTMA==}
     engines: {node: '>=22.15.0'}
+
+  '@zharp/webpack-plugin@0.1.1':
+    resolution: {integrity: sha512-lo2Gv6LO//tefwgLNAK9DdG2LGX3XlG7VfiPIauFicoYpUFz+HllT964z5xfaOZC4LKz1VLlk1fj8DK3dFt/qA==}
+    engines: {node: '>=18.18.0'}
 
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
@@ -2492,6 +2513,15 @@ snapshots:
     optionalDependencies:
       react: 19.3.1
 
+  '@zharp/cli@0.2.0': {}
+
+  '@zharp/cli@0.2.1': {}
+
+  '@zharp/nextjs@0.2.0':
+    dependencies:
+      '@zharp/cli': 0.2.1
+      '@zharp/webpack-plugin': 0.1.1
+
   '@zharp/node@0.5.1':
     dependencies:
       '@opentelemetry/api': 1.10.0
@@ -2507,6 +2537,10 @@ snapshots:
       '@opentelemetry/winston-transport': 0.35.0(@opentelemetry/api@1.10.0)
     transitivePeerDependencies:
       - supports-color
+
+  '@zharp/webpack-plugin@0.1.1':
+    dependencies:
+      '@zharp/cli': 0.2.0
 
   agent-base@7.1.4: {}
 
