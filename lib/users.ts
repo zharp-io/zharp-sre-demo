@@ -1,30 +1,15 @@
-export interface BillingProfile {
-  plan: "starter" | "pro" | "enterprise";
-  currency: "USD" | "EUR";
-  taxConfig: {
-    region: string;
-    vatExempt: boolean;
-  };
-}
-
-export interface Workspace {
-  id: string;
-  name: string;
-  accountType: "self-serve" | "enterprise-invoice";
-  /**
-   * Self-serve accounts store Stripe tax & plan details here.
-   * Offline-invoiced enterprise accounts billed via PO have no Stripe billingProfile.
-   */
-  billingProfile: BillingProfile | null;
-}
-
 export interface UserAccount {
   id: string;
   email: string;
   name: string;
-  role: "owner" | "admin" | "member";
+  role: "owner" | "admin";
   passwordHash: string;
-  workspace: Workspace;
+  workspace: {
+    id: string;
+    name: string;
+    plan: "starter" | "pro" | "enterprise";
+    defaultBankAccount: string;
+  };
 }
 
 const ACCOUNTS: UserAccount[] = [
@@ -35,37 +20,10 @@ const ACCOUNTS: UserAccount[] = [
     role: "owner",
     passwordHash: "demo1234",
     workspace: {
-      id: "ws_pulsepay_ops",
-      name: "PulsePay Operations",
-      accountType: "self-serve",
-      billingProfile: {
-        plan: "pro",
-        currency: "USD",
-        taxConfig: {
-          region: "us-east",
-          vatExempt: false,
-        },
-      },
-    },
-  },
-  {
-    id: "usr_01J9MARC4410",
-    email: "marcus@northstar.io",
-    name: "Marcus Lindholm",
-    role: "admin",
-    passwordHash: "demo1234",
-    workspace: {
-      id: "ws_northstar_eu",
-      name: "Northstar Logistics",
-      accountType: "self-serve",
-      billingProfile: {
-        plan: "starter",
-        currency: "EUR",
-        taxConfig: {
-          region: "eu-west",
-          vatExempt: true,
-        },
-      },
+      id: "ws_pulsepay_treasury",
+      name: "PulsePay Treasury",
+      plan: "pro",
+      defaultBankAccount: "Mercury Checking ·••• 4821",
     },
   },
   {
@@ -75,10 +33,10 @@ const ACCOUNTS: UserAccount[] = [
     role: "admin",
     passwordHash: "demo1234",
     workspace: {
-      id: "ws_acme_global",
-      name: "Acme Corp Global",
-      accountType: "enterprise-invoice",
-      billingProfile: null,
+      id: "ws_acme_treasury",
+      name: "Acme Corp Treasury",
+      plan: "enterprise",
+      defaultBankAccount: "JPMorgan Commercial ·••• 9034",
     },
   },
 ];

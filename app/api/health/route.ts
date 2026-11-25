@@ -1,21 +1,24 @@
 import { NextResponse } from "next/server";
-import { listActiveSessions } from "@/lib/session-store";
-import { summarizeActiveSessions } from "@/lib/session-metrics";
+import { getLedgerEntries } from "@/lib/wallet-store";
+import { reconcileWalletLedger } from "@/lib/wallet-ledger";
 import { captureServerError, flushTelemetry, logError } from "@/lib/telemetry";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const sessions = await listActiveSessions();
-    const summary = summarizeActiveSessions(sessions);
+    const entries = await getLedgerEntries();
+    const { summary } = reconcileWalletLedger(entries);
 
     return NextResponse.json(
       {
         status: "ok",
         service: process.env.ZHARP_SERVICE || "pulsepay-api",
         release: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || "local",
-        sessions: summary,
+        ledger: {
+          transactionCount: summary.transactionCount,
+          balanceCents: summary.balanceCents,
+        },
         timestamp: new Date().toISOString(),
       },
       {
@@ -26,13 +29,13 @@ export async function GET() {
   } catch (err) {
     const error = err instanceof Error ? err : new Error(String(err));
 
-    await logError("Health check failed while aggregating active session metrics", {
+    await logError("Health check failed during wallet ledger reconciliation", {
       error,
       endpoint: "/api/health",
     });
     await captureServerError(error, {
       endpoint: "/api/health",
-      check: "session_metrics",
+      check: "wallet_ledger_reconciliation",
     });
     await flushTelemetry();
 
@@ -40,7 +43,7 @@ export async function GET() {
       {
         status: "error",
         service: process.env.ZHARP_SERVICE || "pulsepay-api",
-        message: "Internal health check failure",
+        message: "Wallet ledger reconciliation check failed",
         timestamp: new Date().toISOString(),
       },
       {

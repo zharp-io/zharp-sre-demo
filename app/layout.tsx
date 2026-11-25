@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PulsePay — Billing & Subscription Portal",
-  description: "Manage B2B subscriptions, tax regions, and enterprise invoices with PulsePay.",
+  title: "PulsePay — Treasury Wallet & Payouts",
+  description: "Manage B2B treasury balances, ACH deposits, and instant wire payouts with PulsePay.",
 };
 
 export default function RootLayout({

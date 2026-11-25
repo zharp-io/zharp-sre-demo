@@ -32,21 +32,13 @@ export default function SignInPage() {
           role: string;
           workspaceName: string;
           plan: string;
-          taxRegion: string;
+          defaultBankAccount: string;
         };
         error?: string;
       };
 
       if (!res.ok) {
-        const message = payload.error || "Sign-in failed. Please try again.";
-        setErrorMessage(message);
-
-        if (res.status >= 500 && typeof window !== "undefined") {
-          Zharp.log.error("Sign-in request returned server error", {
-            email,
-            status: res.status,
-          });
-        }
+        setErrorMessage(payload.error || "Sign-in failed. Please try again.");
         return;
       }
 
@@ -80,7 +72,7 @@ export default function SignInPage() {
             Sign in to PulsePay
           </h1>
           <p className="mt-1.5 text-sm text-zinc-400">
-            Access your workspace billing, tax regions, and customer invoices.
+            Access your treasury wallet, ACH deposits, and wire payouts.
           </p>
         </div>
 
@@ -99,7 +91,7 @@ export default function SignInPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@company.com"
+                  placeholder="alex@pulsepay.io"
                   className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-2.5 pr-3 pl-9 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500/70 focus:outline-none"
                 />
               </div>
@@ -153,7 +145,7 @@ export default function SignInPage() {
         </div>
 
         <p className="text-center text-xs text-zinc-500">
-          PulsePay Billing Systems · Protected by enterprise SSO &amp; TLS 1.3
+          PulsePay Treasury Systems · Protected by enterprise SSO &amp; TLS 1.3
         </p>
       </div>
     </main>
