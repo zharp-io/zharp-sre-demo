@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Zharp } from "@zharp/browser";
-import { AlertCircle, ArrowRight, Loader2, Lock, Mail, Zap } from "lucide-react";
+import { AlertCircle, ArrowRight, Loader2, Lock, Mail } from "lucide-react";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -65,10 +65,7 @@ export default function SignInPage() {
 
       <div className="relative z-10 w-full max-w-md space-y-8">
         <div className="text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950 shadow-lg shadow-emerald-500/20">
-            <Zap className="h-5 w-5 fill-current" />
-          </div>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
             Sign in to PulsePay
           </h1>
           <p className="mt-1.5 text-sm text-zinc-400">

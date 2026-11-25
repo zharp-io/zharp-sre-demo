@@ -15,7 +15,6 @@ import {
   LogOut,
   RefreshCw,
   Wallet,
-  Zap,
 } from "lucide-react";
 import type { PaymentMethod, ReconciledTransaction, WalletSummary } from "@/lib/wallet-ledger";
 
@@ -192,16 +191,11 @@ export default function WalletDashboardPage() {
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       {/* Top Bar */}
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950">
-            <Zap className="h-5 w-5 fill-current" />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold text-white">{user.workspaceName}</h1>
-            <p className="text-xs text-zinc-400">
-              {user.name} ({user.email}) · <span className="uppercase">{user.plan}</span>
-            </p>
-          </div>
+        <div>
+          <h1 className="text-lg font-bold text-white">{user.workspaceName}</h1>
+          <p className="text-xs text-zinc-400">
+            {user.name} ({user.email}) · <span className="uppercase">{user.plan}</span>
+          </p>
         </div>
 
         <div className="flex items-center gap-2.5">
