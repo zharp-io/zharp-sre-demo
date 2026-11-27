@@ -1,6 +1,6 @@
 import type { LedgerEntry } from "./wallet-ledger";
 
-const LEDGER_KEY = "pulsepay:wallet_ledger:v2";
+const LEDGER_KEY = "pulsepay:wallet_ledger:v3";
 const LEDGER_TTL_SECONDS = 60 * 60 * 4; // 4 hours
 
 const INITIAL_LEDGER: LedgerEntry[] = [
