@@ -16,6 +16,12 @@ export async function logInfo(message: string, attributes?: Attributes) {
   zharp?.log.info(message, attributes);
 }
 
+export async function logWarn(message: string, attributes?: Attributes) {
+  console.warn(`[PulsePay] ${message}`, attributes ?? "");
+  const zharp = await getZharp();
+  zharp?.log.warn(message, attributes);
+}
+
 export async function logError(message: string, attributes?: Attributes) {
   console.error(`[PulsePay] ${message}`, attributes ?? "");
   const zharp = await getZharp();
