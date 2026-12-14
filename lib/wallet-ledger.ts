@@ -39,7 +39,9 @@ export interface ReconciledTransaction extends LedgerEntry {
  * Computes the settlement fee in cents from a transaction's fee schedule.
  */
 export function computeTransactionFeeCents(entry: LedgerEntry): number {
-  const schedule = entry.feeSchedule as FeeSchedule;
+  const schedule = entry.feeSchedule;
+  // Fee-waived payouts (e.g. Pro/Enterprise wires) store no fee schedule: no fee applies.
+  if (!schedule) return 0;
   return Math.round((entry.amountCents * schedule.rateBps) / 10_000);
 }
 
